@@ -2,6 +2,8 @@
 
 Projeto completo de **Machine Learning + MLOps** para classificação de tumores (benigno/maligno) com o dataset Breast Cancer do Scikit-Learn, simulando uma arquitetura real de produção.
 
+## Equipe: João Colombo, Lucas Henrique e Vitor Maiochi
+
 ## Objetivo
 
 Implementar um pipeline ponta a ponta com:
@@ -17,6 +19,8 @@ Implementar um pipeline ponta a ponta com:
 - Consumo da API por interface web (Streamlit)
 - Re-treinamento com promoção condicional de modelo (MLOps)
 - Testes automatizados com Pytest
+
+
 
 ## Arquitetura
 
@@ -57,6 +61,8 @@ mlops-breast-cancer/
 └── pyproject.toml
 ```
 
+
+
 ## Fluxograma do Pipeline
 
 ```text
@@ -81,6 +87,8 @@ App Streamlit
 Re-treino com promoção condicional
 ```
 
+
+
 ## Tecnologias
 
 - Python 3.12
@@ -94,6 +102,8 @@ Re-treino com promoção condicional
 - Pytest
 - Pydantic
 - Git
+
+
 
 ## Métricas calculadas
 
@@ -113,6 +123,8 @@ A tabela comparativa é salva em `reports/metrics.csv`.
 
 1. Maior **F1 Score**
 2. Em caso de empate, maior **Accuracy**
+
+
 
 ## Instalação
 
@@ -142,6 +154,8 @@ Instalar dependências:
 pip install -r requirements.txt
 ```
 
+
+
 ## Como treinar
 
 ```bash
@@ -166,6 +180,8 @@ Saídas esperadas:
 - `models/metadata.json`
 - `models/best_scaler.pkl` (somente quando o vencedor é Keras)
 
+
+
 ## Como re-treinar (MLOps)
 
 ```bash
@@ -181,6 +197,8 @@ Comportamento:
 - Restaura modelo anterior se não houver melhoria
 - Registra decisão em `reports/retrain.log`
 
+
+
 ## Como subir a API
 
 ```bash
@@ -192,11 +210,15 @@ API disponível em:
 - `http://127.0.0.1:8000`
 - Swagger: `http://127.0.0.1:8000/docs`
 
+
+
 ### Endpoints
 
 - `GET /` → mensagem da API
 - `GET /health` → status, modelo carregado e versão
 - `POST /predict` → predição com 30 features
+
+
 
 ## Como subir o Streamlit
 
@@ -215,7 +237,11 @@ $env:API_URL="http://127.0.0.1:8000"
 streamlit run app/web/streamlit_app.py
 ```
 
+
+
 ## Exemplos de requisições e respostas
+
+
 
 ### `GET /`
 
@@ -226,6 +252,8 @@ Resposta:
   "message": "MLOps Breast Cancer API"
 }
 ```
+
+
 
 ### `GET /health`
 
@@ -239,6 +267,8 @@ Resposta:
   "version": "1.0.0"
 }
 ```
+
+
 
 ### `POST /predict`
 
@@ -261,6 +291,8 @@ Resposta:
 }
 ```
 
+
+
 ## Testes automatizados
 
 Executar:
@@ -275,6 +307,8 @@ Cobertura atual de testes:
 - Predição e formato de payload (`tests/test_predict.py`)
 - Endpoints da API (`tests/test_api.py`)
 
+
+
 ## Logging
 
 Eventos registrados via módulo `logging`:
@@ -288,6 +322,8 @@ Eventos registrados via módulo `logging`:
 - Predições realizadas
 - Decisão de re-treino e promoção
 
+
+
 ## Boas práticas aplicadas
 
 - Tipagem com Type Hints em todos os módulos
@@ -297,3 +333,4 @@ Eventos registrados via módulo `logging`:
 - Pipeline de treino desacoplado da camada de serving
 - Persistência de metadata para rastreabilidade
 - Código preparado para evolução de versão/modelo
+
